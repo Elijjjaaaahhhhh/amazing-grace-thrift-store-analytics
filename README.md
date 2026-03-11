@@ -87,14 +87,14 @@ dashboards deployed on Power BI Service.
 ![Seasonal](screenshots/06-seasonal-insights.png)
 
 ### Owner Dashboard
-![Owner Dashboard](screenshots/08-owner-dashboardPT1.png)
-![Owner Dashboard](screenshots/08-owner-dashboardPT2.png)
+![Owner Dashboard](screenshots/08-owner-dashboard PT1.png)
+![Owner Dashboard](screenshots/08-owner-dashboard PT2.png)
 
 
 ### Investor Dashboard
-![Investor Dashboard](screenshots/09-investor-dashboardPT1.png)
-![Investor Dashboard](screenshots/09-investor-dashboardPT2.png)
-![Investor Dashboard](screenshots/09-investor-dashboardPT3.png)
+![Investor Dashboard](screenshots/09-investor-dashboard PT1.png)
+![Investor Dashboard](screenshots/09-investor-dashboard PT2.png)
+![Investor Dashboard](screenshots/09-investor-dashboard PT3.png)
 
 ---
 

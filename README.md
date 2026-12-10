@@ -22,7 +22,7 @@ dashboards deployed on Power BI Service.
 - **66.8%** gross profit margin — exceptional for Lagos thrift retail
 - **98.98%** sell-through rate — near-zero dead stock
 - **₦171.8M** (41%) of revenue from anonymous walk-in customers — biggest growth opportunity
-- **November alone** generated ₦131.9M — 32% of annual revenue
+- **November alone** generated ₦106.0M, 25.7% of annual revenue and the biggest month by far
 - **2 suppliers** below acceptable reliability threshold — procurement risk identified
 - **-34%** sales period lift — promotional strategy needs rethinking
 

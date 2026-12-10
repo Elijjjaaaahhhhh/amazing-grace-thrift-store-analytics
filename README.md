@@ -1,121 +1,90 @@
-# Amazing Grace Thrift Store — BI Analytics Project
+# Amazing Grace Thrift Store: Retail and Supply Chain Analytics
 
-**Analyst:** Ibeh Chidera Elijah — BI Analyst  
-**Tools:** SQL Server 2022 · Power BI · DAX · Power Query · Microsoft Fabric  
-**Period:** FY 2025 (January – December 2025)  
-**Location:** Lagos, Nigeria  
+A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server database designed from scratch, a star-schema Power BI model with 30+ DAX measures, an eight-page report, and separate owner and investor dashboards. It turns a year of sales, inventory, supplier, expense and loan records into specific decisions about customers, stock and suppliers.
 
----
+**Role focus:** BI, Data Analysis | **Stack:** SQL Server 2022, Power BI, DAX, Power Query (M), PowerPoint
 
-## Project Overview
+![Executive overview](screenshots/01-executive-overview.png)
 
-A full-stack business intelligence solution built for a Lagos-based thrift store. 
-The project covers everything from raw database design in SQL Server 2022 to a 
-published Power BI report with 8 pages, 30+ DAX measures, and two stakeholder 
-dashboards deployed on Power BI Service.
+## Key results
 
----
-
-## Key Findings
-
-- **₦413.22M** total revenue generated in FY 2025
-- **66.8%** gross profit margin — exceptional for Lagos thrift retail
-- **98.98%** sell-through rate — near-zero dead stock
-- **₦171.8M** (41%) of revenue from anonymous walk-in customers — biggest growth opportunity
-- **November alone** generated ₦106.0M, 25.7% of annual revenue and the biggest month by far
-- **2 suppliers** below acceptable reliability threshold — procurement risk identified
-- **-34%** sales period lift — promotional strategy needs rethinking
-
----
-
-## Technical Stack
-
-| Layer | Tool |
+| What | Result |
 |---|---|
-| Database | SQL Server 2022 |
-| Data Modelling | Power BI Desktop — Star Schema |
-| Data Cleaning | Power Query (M Language) |
-| Calculations | DAX — 30+ measures |
-| Visualisation | Power BI Desktop — 8 pages |
-| Publishing | Power BI Service |
-| Presentation | Microsoft PowerPoint |
+| Scale | 5,275 sales transactions, NGN 413.2M revenue, 22-table model (8 fact, 7 dimension) |
+| Customer opportunity | **41.6%** of revenue (NGN 171.8M) came from anonymous walk-in customers who cannot be marketed to |
+| Seasonality | **November alone was NGN 106.0M, 25.7% of annual revenue**; September added another 14.0% |
+| Margin and stock | 66.8% gross margin and a 98.98% sell-through rate |
+| Supplier risk | 2 bale suppliers below the acceptable reliability threshold |
+| Promotions | Sales periods showed a -34% lift, so discounting was not paying for itself |
+| Delivery | 8-page report, owner and investor dashboards, stakeholder deck |
 
----
+Revenue, walk-in and monthly figures are recomputed directly from the SQL data in this repository.
 
-## Data Model
+## The problem
 
-- 22 tables — 8 fact tables, 7 dimension tables
-- 21 active relationships, 1 inactive (activated via USERELATIONSHIP)
-- Star schema with FactSalesTransactions as primary fact table
-- Custom calculated columns: ExpenseType, DateKey derivations, WalkInPlaceholder
+The owner had a busy year and a lot of records but no clear view of where the money came from, which stock and suppliers were worth backing, or where risk was building up. The questions were practical: who are our customers, what sells, which suppliers let us down, when do we earn, and is the business healthy enough for an investor to look at?
 
----
+## Data model
 
-## Report Pages
+- 22 tables in SQL Server: 8 fact tables (sales transactions and line items, items, bales, expenses, loans and repayments, shrinkage, inventory counts, supplier payments, cash movements and daily summaries) and 7 dimensions (date, categories, subcategories, sizes, suppliers, customers, employees).
+- Star schema in Power BI with `FactSalesTransactions` at the centre, 21 active relationships and 1 inactive relationship switched on with `USERELATIONSHIP` where needed.
+- Power Query handles typing and cleanup; calculated columns add expense types, date-key derivations and a walk-in placeholder for sales without a customer ID.
 
-| Page | Description |
+## Report
+
+| Page | What it answers |
 |---|---|
-| Executive Overview | Revenue, profit, margins, top days |
-| Sales & Customer Intelligence | Loyalty tiers, payment methods, top customers |
-| Inventory & Product Performance | Sell-through, shrinkage, discounts |
-| Operations & Staff | Expenses, cash flow, employee leaderboard |
-| Supply Chain & Financial Health | Bells, suppliers, loans, tax compliance |
-| Expense Detail | Drill-through page — category breakdown |
-| Seasonal & Strategic Insights | Season trends, MoM change, sales period analysis |
-| Gross Revenue Breakdown | Decomposition tree — category to size |
+| Executive Overview | How much did we sell and earn, and on which days? |
+| Sales & Customer Intelligence | Who buys, how they pay, how loyalty tiers behave |
+| Inventory & Product Performance | Sell-through, shrinkage and discount impact |
+| Operations & Staff | Expenses, cash flow and staff performance |
+| Supply Chain & Financial Health | Bale suppliers, loans and tax compliance |
+| Expense Detail | Drill-through by expense category |
+| Seasonal & Strategic Insights | Season trends, month-on-month change, sales-period effect |
+| Gross Revenue Breakdown | Decomposition from category down to size |
 
----
+![Sales and customer intelligence](screenshots/02-sales-customer.png)
 
-## Screenshots
+![Supply chain and financial health](screenshots/05-supply-chain.png)
 
-### Executive Overview
-![Executive Overview](screenshots/01-executive-overview.png)
+## Recommendations
 
-### Sales & Customer Intelligence
-![Sales & Customer Intelligence](screenshots/02-sales-customer.png)
+1. **Capture walk-in customers.** A simple phone-number or loyalty sign-up at checkout would make 41.6% of revenue reachable.
+2. **Plan stock and staff around Q4.** November is a quarter of the year's revenue; buying and cash planning should start in September.
+3. **Review the two weakest suppliers.** Move volume toward suppliers that deliver on time and on quality.
+4. **Rethink promotions.** Sales periods reduced revenue rather than lifting it; targeted offers to known customers are a better test.
 
-### Inventory & Product Performance
-![Inventory](screenshots/03-inventory.png)
+More screenshots, including the owner and investor dashboards, are in [`screenshots/`](screenshots/).
 
-### Operations & Staff
-![Operations](screenshots/04-operations-staff.png)
+## How to run
 
-### Supply Chain & Financial Health
-![Supply Chain](screenshots/05-supply-chain.png)
+1. Run `data/AmazingGrace_SQLServer.sql` in SSMS against a SQL Server 2022 instance. It creates the database tables and loads the data.
+2. The full report is available as a PDF in [`report/Amazing Grace Report.pdf`](report/Amazing%20Grace%20Report.pdf) and the stakeholder deck in [`presentation/`](presentation/).
 
-### Seasonal & Strategic Insights
-![Seasonal](screenshots/06-seasonal-insights.png)
+## Project structure
 
-### Owner Dashboard
-![Owner Dashboard PT1](screenshots/08-owner-dashboard%20PT1.png)
-![Owner Dashboard PT2](screenshots/08-owner-dashboard%20PT2.png)
+```text
+amazing-grace-thrift-store-analytics/
+|-- data/AmazingGrace_SQLServer.sql    # schema and data for all 22 tables
+|-- report/Amazing Grace Report.pdf    # exported Power BI report
+|-- presentation/                      # stakeholder deck
+`-- screenshots/                       # report and dashboard pages
+```
 
-### Investor Dashboard
-![Investor Dashboard PT1](screenshots/09-investor-dashboard%20PT1.png)
-![Investor Dashboard PT2](screenshots/09-investor-dashboard%20PT2.png)
-![Investor Dashboard PT3](screenshots/09-investor-dashboard%20PT3.png)
+## Limitations
 
----
+- One financial year of data, so the seasonality findings cannot yet be confirmed year on year.
+- The Power BI file itself is not in the repository; the PDF and screenshots show the finished report.
+- Walk-in sales have no customer ID, so customer-level analysis covers only the identified 58% of revenue.
 
-## Files in This Repository
+## About the author
 
-| File | Description |
-|---|---|
-| `data/AmazingGrace_SQLServer.sql` | Full SQL Server database script |
-| `report/AmazingGrace_FY2025_Report.pdf` | Exported Power BI report |
-| `presentation/AmazingGrace_FY2025_Report.pptx` | Stakeholder presentation |
-| `screenshots/` | Report and dashboard screenshots |
+Built by **Chidera Elijah Ibeh**, a Business Intelligence Analyst in Lagos working across SQL, Python, Power BI and Microsoft Fabric.
 
----
+| Certification | Earned | Credential |
+|---|---|---|
+| Microsoft Certified: Fabric Data Engineer Associate (DP-700) | December 2026 | [Verify](https://learn.microsoft.com/en-us/users/elijahibeh-1354/credentials/certification/fabric-data-engineer-associate?tab=credentials-tab) |
+| Microsoft Certified: Fabric Analytics Engineer Associate (DP-600) | November 2026 | [Verify](https://learn.microsoft.com/en-us/users/elijahibeh-1354/credentials/certification/fabric-analytics-engineer-associate?tab=credentials-tab) |
+| Microsoft Certified: Machine Learning Operations Engineer Associate (AI-300) | October 2026 | [Verify](https://learn.microsoft.com/en-us/users/elijahibeh-1354/credentials/certification/operationalizing-machine-learning-and-generative-ai-solutions?tab=credentials-tab) |
 
-## Live Report
-
-🔗 [View Interactive Power BI Report](#) ← replace with your Publish to Web link
-
----
-
-## Contact
-
-**Ibeh Chidera Elijah**  
-BI Analyst · Microsoft Power BI · SQL Server · Microsoft Fabric  
-🔗 [LinkedIn](#) ← replace with your LinkedIn URL
+[Portfolio](https://chidera-portfolio-rose.vercel.app/) | [LinkedIn](https://www.linkedin.com/in/elijah-ibeh) | [GitHub](https://github.com/Elijjjaaaahhhhh)

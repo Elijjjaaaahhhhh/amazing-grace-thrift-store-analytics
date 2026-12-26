@@ -1,5 +1,7 @@
 # Amazing Grace Thrift Store — BI Analytics Project
 
+> **Sample data:** the customers and staff in this project are fictional. Their names, phone numbers and salaries are sample data and do not describe real people.
+
 **Analyst:** Ibeh Chidera Elijah — BI Analyst  
 **Tools:** SQL Server 2022 · Power BI · DAX · Power Query · Microsoft Fabric  
 **Period:** FY 2025 (January – December 2025)  

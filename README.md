@@ -17,7 +17,7 @@ A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server dat
 | Seasonality | **November alone was NGN 106.0M, 25.7% of annual revenue**; September added another 14.0% |
 | Margin and stock | 66.8% gross margin and a 98.98% sell-through rate |
 | Supplier risk | 2 bale suppliers below the acceptable reliability threshold |
-| Promotions | Sales periods showed a -34% lift, so discounting was not paying for itself |
+| Promotions | Per open day, sales periods brought about 2% less revenue (NGN 1.35M vs 1.37M); the earlier -34% counted closed Sundays as sale days |
 | Delivery | 8-page report, owner and investor dashboards, stakeholder deck |
 
 Revenue, walk-in and monthly figures are recomputed directly from the SQL data in this repository.

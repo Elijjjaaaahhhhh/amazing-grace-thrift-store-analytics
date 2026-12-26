@@ -4,9 +4,9 @@ Goal: rebuild the FY2025 report so it reads like a data-journalism story, matchi
 
 ## Style
 - Apply `theme/amazing-grace-2026.json` (View > Themes > Browse for themes).
-- Page background #FBFAF7 (warm white). Visuals on white with no borders, shadows or gradients. Separate sections with thin #DCD9D2 rules, not boxes.
+- Page background #F3F1EC (paper). Visuals on white with no borders, shadows or gradients. Separate sections with thin #DCD9D2 rules, not boxes.
 - Type: Georgia for page titles, visual titles and big numbers; Segoe UI for labels and axes. No all-caps titles.
-- Colour: ink #151515 and greys for everything. One accent, #D9480F, only on the thing each page wants you to notice (November, the walk-in share, the two weak suppliers, December's cash gap).
+- Colour: ink #121212 and greys for everything. One accent, #FF3B1F (#C92A12 for small text), only on the thing each page wants you to notice (November, the walk-in share, the two weak suppliers, December's cash gap).
 - Page pattern: small uppercase kicker in accent ("AMAZING GRACE · FY2025"), a headline that states the finding in a full sentence, a one-line standfirst, then 2 to 3 visuals with sentence titles. A short source line at the bottom: "Source: Amazing Grace sample dataset (fictional customers and staff)."
 - Light gridlines on value axes only, direct labels where possible, no legends when colour carries one meaning.
 

@@ -113,35 +113,35 @@ table 'Key figures'
 		formatString: "₦"#,##0
 		lineageTag: 9e704e84-4670-0df2-6c48-f47cb42da253
 
-	measure 'Colour month' = IF(SELECTEDVALUE('Date'[MonthNo]) = 11, "#D9480F", "#BDBDBD")
+	measure 'Colour month' = IF(SELECTEDVALUE('Date'[MonthNo]) = 11, "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: 07540285-383c-6925-4b8d-22370d628015
 
-	measure 'Colour weekday' = IF(SELECTEDVALUE('Date'[Weekday]) = "Monday", "#D9480F", "#BDBDBD")
+	measure 'Colour weekday' = IF(SELECTEDVALUE('Date'[Weekday]) = "Monday", "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: bdfcbb7d-1e25-ed15-1610-4bf285c75402
 
-	measure 'Colour record' = IF(SELECTEDVALUE(Sales[CustomerRecord]) = "No customer record", "#D9480F", "#BDBDBD")
+	measure 'Colour record' = IF(SELECTEDVALUE(Sales[CustomerRecord]) = "No customer record", "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: 62383875-7f10-3d44-edaa-5a376377c4f4
 
-	measure 'Colour group' = IF(SELECTEDVALUE(Sales[CustomerGroup]) = "No record", "#D9480F", "#BDBDBD")
+	measure 'Colour group' = IF(SELECTEDVALUE(Sales[CustomerGroup]) = "No record", "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: bdaf697a-c74a-234b-4c19-2792466f744f
 
-	measure 'Colour supplier' = IF(SELECTEDVALUE(Suppliers[Reliability]) = 3, "#D9480F", "#BDBDBD")
+	measure 'Colour supplier' = IF(SELECTEDVALUE(Suppliers[Reliability]) = 3, "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: 486224ca-df22-0440-3e52-fd8909ab3419
 
-	measure 'Colour cash' = IF([Sales minus spending] < 0, "#D9480F", "#BDBDBD")
+	measure 'Colour cash' = IF([Sales minus spending] < 0, "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: 93fdc1fe-cc54-5c71-a4be-4bfb460c9fd8
 
-	measure 'Colour December' = IF(SELECTEDVALUE('Date'[MonthNo]) = 12, "#D9480F", "#BDBDBD")
+	measure 'Colour December' = IF(SELECTEDVALUE('Date'[MonthNo]) = 12, "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: c68435ea-2d61-0412-ac53-44a83b600417
 
-	measure 'Colour leaver' = IF(SELECTEDVALUE('Date'[MonthNo]) >= 6, "#D9480F", "#BDBDBD")
+	measure 'Colour leaver' = IF(SELECTEDVALUE('Date'[MonthNo]) >= 6, "#FF3B1F", "#BDBDBD")
 		isHidden
 		lineageTag: 2f5d14e3-2943-9675-5f8b-f5f417761897
 

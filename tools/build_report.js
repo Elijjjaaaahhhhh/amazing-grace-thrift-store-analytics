@@ -27,7 +27,7 @@ const tables={
  Taxes:{cols:{TaxID:'int64',TaxType:'string',TaxDue:'double'},rows:T.FactTaxes.map(t=>[t.TaxID,{'Income Tax Estimate':'Income tax',PAYE:'PAYE'}[t.TaxType]||t.TaxType,t.TaxDue])},
  Losses:{cols:{LossID:'int64',Cause:'string',Value:'double'},rows:T.FactShrinkage.map(s=>[s.ShrinkageID,{'Damage-Pest':'Pest damage','Damage-Water':'Water damage','Damage-Mishandling':'Mishandling','Customer Theft':'Customer theft','Staff Theft Suspected':'Suspected staff theft','Missing-Unknown':'Went missing',Donated:'Donated'}[s.ShrinkageType],s.EstimatedValue])},
 };
-const N='"₦"#,##0',P='0.0%',C='#,##0',INK='#151515',ACC='#D9480F',GREY='#8A8A8A',SOFT='#BDBDBD';
+const N='"₦"#,##0',P='0.0%',C='#,##0',INK='#121212',ACC='#FF3B1F',GREY='#8A8A8A',SOFT='#BDBDBD';
 const pick=(test,on=ACC,off=SOFT)=>`IF(${test}, "${on}", "${off}")`;
 const measures={
  'Revenue':['SUM(Sales[AmountPaid])',N],'Sales count':['COUNTROWS(Sales)',C],
@@ -91,7 +91,7 @@ const chart=(type,title,[t,c],m,{colour,unit=0,dec=1,sort,axis=true,inner=30,lab
  visualContainerObjects:{title:o({show:lit(true),text:lit(title),fontFamily:lit('Georgia'),fontSize:lit(13),fontColor:hex(INK),alignment:lit('left'),titleWrap:lit(true)}),background:o({show:lit(true),color:hex('#FFFFFF'),transparency:lit(0)}),border:o({show:lit(false)}),dropShadow:o({show:lit(false)}),visualHeader:o({show:lit(false)}),padding:o({top:lit(12),bottom:lit(10),left:lit(14),right:lit(14)}),general:o({altText:lit(title)})}}}};
 const L=40,W=1200,G=20,CY=262,CH=404;
 const page=(name,display,head,stand,kpis,accent,charts)=>({name,display,v:[
- ['kicker',L,18,W,24,text([['AMAZING GRACE · FY2025',9,ACC]])],['headline',L,40,W,50,text([[head,24,INK,'Georgia']])],['standfirst',L,92,W,48,text([[stand,12,'#3A3A3A']])],['rule',L,146,W,1,rule()],
+ ['kicker',L,18,W,24,text([['AMAZING GRACE · FY2025',9,'#C92A12']])],['headline',L,40,W,50,text([[head,24,INK,'Georgia']])],['standfirst',L,92,W,48,text([[stand,12,'#3A3A3A']])],['rule',L,146,W,1,rule()],
  ['figures',L,156,W,94,cards(kpis,accent)],...charts.map(([w,x,c],i)=>['chart'+(i+1),x,CY,w,CH,c]),['source',L,682,W,24,text([['Source: Amazing Grace sample dataset (fictional customers and staff). Amounts in naira.',9,'#5F5F5F']])]]});
 const cols=(...f)=>{const tot=f.reduce((a,b)=>a+b),av=W-G*(f.length-1);let x=L;return f.map(k=>{const w=Math.round(av*k/tot),r=[w,x];x+=w+G;return r})};
 const lay=(f,cs)=>cols(...f).map(([w,x],i)=>[w,x,cs[i]]);
@@ -121,7 +121,7 @@ const base='CY26SU10',ver={visual:'2.4.0',report:'3.0.0',page:'2.0.0'};
 put(path.join(RP,'definition/report.json'),{$schema:S+'definition/report/3.0.0/schema.json',themeCollection:{baseTheme:{name:base,reportVersionAtImport:ver,type:'SharedResources'},customTheme:{name:TF,reportVersionAtImport:ver,type:'RegisteredResources'}},resourcePackages:[{name:'SharedResources',type:'SharedResources',items:[{name:base,path:`BaseThemes/${base}.json`,type:'BaseTheme'}]},{name:'RegisteredResources',type:'RegisteredResources',items:[{name:TF,path:TF,type:'CustomTheme'}]}]});
 put(path.join(RP,'definition/pages/pages.json'),{$schema:S+'definition/pagesMetadata/1.0.0/schema.json',pageOrder:pages.map(p=>p.name),activePageName:process.argv[2]||pages[0].name});
 for(const p of pages){const d=path.join(RP,'definition/pages',p.name);
- put(path.join(d,'page.json'),{$schema:S+'definition/page/2.0.0/schema.json',name:p.name,displayName:p.display,displayOption:'FitToPage',height:720,width:1280,objects:{background:o({color:hex('#FBFAF7'),transparency:lit(0)}),outspace:o({color:hex('#FBFAF7'),transparency:lit(0)})}});
+ put(path.join(d,'page.json'),{$schema:S+'definition/page/2.0.0/schema.json',name:p.name,displayName:p.display,displayOption:'FitToPage',height:720,width:1280,objects:{background:o({color:hex('#F3F1EC'),transparency:lit(0)}),outspace:o({color:hex('#F3F1EC'),transparency:lit(0)})}});
  p.v.forEach(([n,x,y,width,height,v],i)=>put(path.join(d,'visuals',p.name+'_'+n,'visual.json'),{$schema:S+'definition/visualContainer/2.4.0/schema.json',name:p.name+'_'+n,position:{x,y,z:i*1000,height,width,tabOrder:i*1000},...v}))}
 put(path.join(out,NAME+'.pbip'),{$schema:'https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json',version:'1.0',artifacts:[{report:{path:NAME+'.Report'}}],settings:{enableAutoRecovery:true}});
 console.log('built',pages.length,'pages,',Object.keys(measures).length,'measures');

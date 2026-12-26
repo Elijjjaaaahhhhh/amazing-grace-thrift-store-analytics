@@ -1,33 +1,133 @@
 {
-  "name": "Amazing Grace 2026",
-  "dataColors": ["#111214", "#FF4F00", "#1F4E8C", "#6B6F77", "#C98E12", "#5F7F45", "#B23A26", "#A9ADB4"],
-  "background": "#FFFFFF",
-  "foreground": "#111214",
-  "tableAccent": "#FF4F00",
-  "good": "#5F7F45",
-  "neutral": "#C98E12",
-  "bad": "#B23A26",
-  "maximum": "#FF4F00",
-  "center": "#E9EAEC",
-  "minimum": "#FFFFFF",
+  "name": "Amazing Grace 2026 Editorial",
+  "dataColors": [
+    "#151515",
+    "#D9480F",
+    "#8A8A8A",
+    "#BDBDBD",
+    "#3A3A3A",
+    "#E9A27F",
+    "#5F5F5F",
+    "#DCD9D2"
+  ],
+  "background": "#FBFAF7",
+  "foreground": "#151515",
+  "tableAccent": "#D9480F",
+  "good": "#151515",
+  "neutral": "#8A8A8A",
+  "bad": "#D9480F",
   "textClasses": {
-    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#111214"},
-    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#111214"},
-    "label": {"fontFace": "Segoe UI", "fontSize": 9, "color": "#44474D"},
-    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#111214"},
-    "largeTitle": {"fontFace": "Segoe UI Semibold", "fontSize": 18, "color": "#111214"}
+    "title": {
+      "fontFace": "Georgia",
+      "fontSize": 14,
+      "color": "#151515"
+    },
+    "header": {
+      "fontFace": "Georgia",
+      "fontSize": 12,
+      "color": "#151515"
+    },
+    "callout": {
+      "fontFace": "Georgia",
+      "fontSize": 30,
+      "color": "#151515"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#3A3A3A"
+    },
+    "smallLabel": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5F5F5F"
+    },
+    "largeTitle": {
+      "fontFace": "Georgia",
+      "fontSize": 22,
+      "color": "#151515"
+    }
   },
   "visualStyles": {
-    "*": {"*": {
-      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-      "border": [{"show": true, "color": {"solid": {"color": "#D8DADE"}}, "radius": 6}],
-      "dropShadow": [{"show": false}],
-      "title": [{"show": true, "fontColor": {"solid": {"color": "#111214"}}, "fontSize": 11, "fontFamily": "Segoe UI Semibold", "alignment": "left"}],
-      "visualHeader": [{"show": false}],
-      "padding": [{"top": 10, "bottom": 10, "left": 12, "right": 12}]
-    }},
-    "page": {"*": {"background": [{"color": {"solid": {"color": "#F2F3F5"}}, "transparency": 0}]}},
-    "categoryAxis": {"*": {"gridlineShow": false}},
-    "valueAxis": {"*": {"gridlineStyle": "dotted", "gridlineColor": {"solid": {"color": "#D8DADE"}}}}
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Georgia",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#151515"
+              }
+            },
+            "alignment": "left"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineShow": false,
+            "fontFamily": "Segoe UI",
+            "labelColor": {
+              "solid": {
+                "color": "#5F5F5F"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineShow": true,
+            "gridlineColor": {
+              "solid": {
+                "color": "#ECEAE4"
+              }
+            },
+            "gridlineStyle": "solid",
+            "fontFamily": "Segoe UI",
+            "labelColor": {
+              "solid": {
+                "color": "#5F5F5F"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FBFAF7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
   }
 }

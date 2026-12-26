@@ -26,7 +26,7 @@ dashboards deployed on Power BI Service.
 - **₦171.8M** (41%) of revenue from anonymous walk-in customers — biggest growth opportunity
 - **November alone** generated ₦106.0M, 25.7% of annual revenue and the biggest month by far
 - **2 suppliers** below acceptable reliability threshold — procurement risk identified
-- **-34%** sales period lift — promotional strategy needs rethinking
+- **About 2% lower** revenue per open day during sales periods (NGN 1.35M vs 1.37M). The earlier -34% counted closed Sundays as sale days.
 
 ---
 

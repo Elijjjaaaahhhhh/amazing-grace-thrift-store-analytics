@@ -1,0 +1,51 @@
+table Bales
+	lineageTag: 1e27ffd1-8c9c-3bdd-6a24-9bdd7ba61960
+
+	column BaleID
+		dataType: int64
+		isHidden
+		lineageTag: 821f2b63-2aad-eaa3-4003-933f0badee03
+		summarizeBy: none
+		sourceColumn: BaleID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 73ff1187-0142-d068-d032-84dacff23fef
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column SupplierID
+		dataType: int64
+		isHidden
+		lineageTag: c4c4f997-d0c0-1ab2-9b4d-3bf4c1ed34e9
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column Cost
+		dataType: double
+		lineageTag: 0b5b5985-af14-c4d0-7dca-bef26088c214
+		summarizeBy: none
+		sourceColumn: Cost
+
+	column Items
+		dataType: int64
+		lineageTag: 41812399-c7be-1f44-f680-986a049a4666
+		summarizeBy: none
+		sourceColumn: Items
+
+	column UnsellableItems
+		dataType: int64
+		lineageTag: 881907b4-7f9a-67f8-4dee-37d6af867e3e
+		summarizeBy: none
+		sourceColumn: UnsellableItems
+
+	partition Bales = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("VVXZreRIDEtIKEikzlganX8aC9nu8dvfAqGDpFifjwkUoTRKipFj6ccivGYiBFSBfuWDH84EYs7E9InW4AxT4HHj+NYrwSRD+zQmW6tT6CXAVz7+tx6qqdGnfVS1coR0gX/lE2+9ECq7005qeSOHQo5Yf+WTf+t5GWB+YgxRHi5RI5yvfOqtR/HQyJ1vGJndIdEpkV/59I1LTSnxKPWpMxnJSoYkXHz7zg/X1746mDxV3W45EHJfv/IxfYEQmpKZB+UxDhcyxGpx9uJM0DFePNQZJNqEYcIlxvC3ILKWw2PdE4oJYZRwFTG+wBD0eJkftgd0uMARXK393RliQWbH6bGp8NWYFLtax98ZqZYOPVmoMu1dOm/x7FFldN3lXT5Vp8M83N0lhuIXO/UCTZBRiTmWVXSCwuBDT/8FeqBAPQ5vN5ZJbPv1l80P6BePjDYcAxXd5ULvmx7oDxirYJEZOAA8jZUX8FoG9rauS5lYi5XT2ljCLCEXeCtjpry8PXDDQVcgGds6bgnBF5jiww5f08IiLVNiRhgL9B/wXmYF6UO1qjLmZYrrChAvsMRcMzknTKE1bQI3sSUc+QJXg84uO1ppmq0jaRAu4ai/MyKLM3MQWhb5LL33gv7hsAczOda6NLIxNdcBxsXOvJ0h3p1gn91pLIIS1beC1P+x45Plc7gOs4qU6BDfinyEMQtxMXeq8lSUFsdNECawBT4nYzuDYCZgcXLaS0tNmPG0fk4G2pJS6h15EsMwrwkxuCw5fC4G1tKCQk7ZcUONcxn0vNOOvxjTa8TwNvODDKerUxAqdu3yL8dqO5tX8LBaaWDdne2q+AsymqRkZjpPo9I7QkcMIXYF8nMxbrh2QTcP1Eono7faiF3sPBfjmIvG7GycqUJUJQXE7R1/LiYevpXtdYZlwWwI6GLrCf+XZSEhxit7jhYi6DoCn+cz+GWZ5c7oCo1DywiYx4hRZe3tvyhbt0mrd+JU2npSFWJouSZ8dCntnZDZHnosNp8nIFjA0u2PLgVKS8HT63QbVXM6xWA3Of7o0urSYh6JyONUAwrPKku3P7o0dD+sVW2FIQbR0cIFXhX/JZktOb702emIauie6uqyKeG/JLu/ykzXngNVV2Lz+7LCfpW/JMNDt0/3qYxpZtQ14yVg3LqYmu4y9NnI8yqFMv3VJZ4kU+itNGB6gmYF8uFxlwm+R92CQVnur+VubX7F9/ULxi/IrCQkk5w8VrAp98bFd3+//wE=", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"BaleID", "DateKey", "SupplierID", "Cost", "Items", "UnsellableItems"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"BaleID", Int64.Type}, {"DateKey", Int64.Type}, {"SupplierID", Int64.Type}, {"Cost", type number}, {"Items", Int64.Type}, {"UnsellableItems", Int64.Type}}, "en-US")
+				in
+					Typed

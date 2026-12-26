@@ -1,0 +1,31 @@
+table Losses
+	lineageTag: 2546d0d6-5cfe-1cff-61c3-fbf95e9defe6
+
+	column LossID
+		dataType: int64
+		isHidden
+		lineageTag: 91b78fa9-e218-a01d-07bc-332e4f0718b6
+		summarizeBy: none
+		sourceColumn: LossID
+
+	column Cause
+		dataType: string
+		lineageTag: 80a17fc3-d24c-0900-29d9-72719863c9cf
+		summarizeBy: none
+		sourceColumn: Cause
+
+	column Value
+		dataType: double
+		lineageTag: df466dc8-3ed0-39d0-fff4-02779830723d
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition Losses = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("fVc9jxs5DP0ri6mnEL+p+tIGCHBFCsOFcetNFshugnjy/w+iHGQjMmmHFkU+PT4+n06wbx+ut+Ph8fJy+XTddiL0837C5TMi4Hk/0b59vBzX72++q533E+/bPz9ux9eX6/eH4/P16dh2MBgRyRHupOf9pGsuEKHzfrJ9e/98+3x5ffzy/Ppp2xl9JPKcCIlGpOeIMst5P0Fbcon30QbAvr37+no5ro/bjjB/i0WlrPFzKtpzi1NF5wjRB1StK0Qo9Y5OcZPlM4bcR8jXM2oNRqAXyeIN2779++P27frfcX18uB2Xp6efOQn7yImQryOy8TpYwWEeoQIOIx+1IFenOEKSylQeYKCuFFQZWGAiAuuAHP3N44kaj2+9YkcfKFBLuJGPPAR/hEeIRlYqMADpEaKlaFMZXRIvRSPHi5NktuMAk3SlqLY2vhdMUMUYQl+OKHt02v/cUIfxCx5YXF+Ph5fn2+1+tI0qGNbymG3UzbjcBT0AZ1r7xCAj85rIjEY/LGvRvUUiXUsitci0Pj8hjWdjX5Enjgv+0n0LfCQxgeZRKcZAW2iLYGJtC6ZLlsIWtJWVAWIQBwo5IJTRkmhxP2KUVtCAPdgpXglWixqSJFiD0Nz2Znag9/iWVoBMfS7Yj8oDSS0UgITjVCIAUtSkslwDGh1qIgB6qK5a4qTF4GrVuMawa09s8mjG2nK79pglS8SnHnw1fIOUCQ4yWLUHuo6LLbUtLpFHygURNRXPjm2GLMmIR7lebSIcqFi1BiF68VY8F8R8e3p8jb3mqwEQjC3ptAIMEvvCi3eHsWM8KR+pjV48T76EhnjBeemBplf9i45x8J4EJsaktywwOirusGJsAUnHar3ZeOW+qr5oCEivXADGS/Ys/K6jy14NvQVkvdL+NkPJBSDHZPfEfOkavqGtJkhbbB5oWfQbTtuEafVSWI1WTABTt4glBqg4R6SaAb9nXPcfWAuL1GzV+d5mP+v6I/VZ9coAVopUUPGfcDrBlQVMQSeAFQOiCRusJGDwKAw4pbJ5InGAp50GqCSgT9M5vOAvrfZpHLMLNA4BAijmX3RW9jcn2CRer7KCIPPS4QV/55bBxAKTHDD7PMOVf4mVDyhphfeZLvlihtAKwJUNKDwDyQ60WFGAaSAU7m4++4A+caLKCPAco8oMCkwSUeWIJf5IwXCEv2uG3Q9J8WcqiDw84a/d08I+QGUI0Vo8HhWyqHKPpanwPv+5JBhE5j8NLmC4+1tIhtDc9Hz+Hw==", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"LossID", "Cause", "Value"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"LossID", Int64.Type}, {"Cause", type text}, {"Value", type number}}, "en-US")
+				in
+					Typed

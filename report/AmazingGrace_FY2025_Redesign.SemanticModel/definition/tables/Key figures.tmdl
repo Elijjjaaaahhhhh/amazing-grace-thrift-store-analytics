@@ -1,0 +1,157 @@
+table 'Key figures'
+	lineageTag: 4807de9a-c38e-9fdd-bbc0-9156010c27ff
+
+	measure Revenue = SUM(Sales[AmountPaid])
+		formatString: "₦"#,##0
+		lineageTag: 3e3dfd87-141c-7092-3921-7dd622a56a28
+
+	measure 'Sales count' = COUNTROWS(Sales)
+		formatString: #,##0
+		lineageTag: 2376b7ea-61e8-b547-a700-2bf452c0d4b4
+
+	measure 'November revenue' = CALCULATE([Revenue], 'Date'[MonthNo] = 11)
+		formatString: "₦"#,##0
+		lineageTag: 71f459de-e3db-d108-3326-82847ce6f578
+
+	measure 'November share' = DIVIDE([November revenue], [Revenue])
+		formatString: 0.0%
+		lineageTag: 448cdcea-600f-ce47-69e4-efab09e6b57f
+
+	measure 'Share with no customer record' = DIVIDE(CALCULATE([Revenue], Sales[CustomerRecord] = "No customer record"), CALCULATE([Revenue], ALL(Sales)))
+		formatString: 0.0%
+		lineageTag: e0f3f463-d3b4-3301-d389-3a77bb545660
+
+	measure 'Revenue per open day' = DIVIDE([Revenue], DISTINCTCOUNT(Sales[DateKey]))
+		formatString: "₦"#,##0
+		lineageTag: d34a2f5c-a474-b32c-2230-a0a454c5eb73
+
+	measure 'Average paid' = DIVIDE([Revenue], [Sales count])
+		formatString: "₦"#,##0
+		lineageTag: 51774a7f-29e4-f66b-03f9-62ddf4b0e2be
+
+	measure 'Average before discount' = DIVIDE(SUM(Sales[PriceBeforeDiscount]), [Sales count])
+		formatString: "₦"#,##0
+		lineageTag: 96a6eda7-2081-f6c2-b701-e75400f84fca
+
+	measure 'Discount rate' = DIVIDE(SUM(Sales[Discount]), SUM(Sales[PriceBeforeDiscount]))
+		formatString: 0.0%
+		lineageTag: e60e248d-c703-b87f-03ba-099656c80635
+
+	measure 'Share of revenue' = DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales)))
+		formatString: 0.0%
+		lineageTag: 04f44fa0-1d49-567d-d779-bccfb6acb76e
+
+	measure 'Average with no record' = CALCULATE([Average paid], Sales[CustomerRecord] = "No customer record")
+		formatString: "₦"#,##0
+		lineageTag: 2691063f-6e63-d449-e7e1-8f92ee7fc04d
+
+	measure 'Average with a record' = CALCULATE([Average paid], Sales[CustomerRecord] = "Has a customer record")
+		formatString: "₦"#,##0
+		lineageTag: 66ddbb66-4c5a-af05-1227-4b05494bbbbf
+
+	measure 'Unsellable rate' = DIVIDE(SUM(Bales[UnsellableItems]), SUM(Bales[Items]))
+		formatString: 0.0%
+		lineageTag: e66a1f37-6bcc-caa5-652e-14635f3a9f86
+
+	measure 'Bale spend' = SUM(Bales[Cost])
+		formatString: "₦"#,##0
+		lineageTag: bcaaebc3-62ac-d788-0299-ddaf966e4e24
+
+	measure 'Share of bale spend' = DIVIDE([Bale spend], CALCULATE([Bale spend], ALL(Suppliers)))
+		formatString: 0.0%
+		lineageTag: 0e18c12a-6f58-ed28-fdbc-73b2760e4a3b
+
+	measure 'Reliability score' = SUM(Suppliers[Reliability])
+		formatString: 0
+		lineageTag: 2c985475-4802-fcfc-1ce2-211a0ecce208
+
+	measure 'Spend with 3 out of 5 suppliers' = CALCULATE([Share of bale spend], Suppliers[Reliability] = 3)
+		formatString: 0.0%
+		lineageTag: 83d7613c-5d56-8e1e-889f-417998df1316
+
+	measure Spending = SUM(Expenses[Amount])
+		formatString: "₦"#,##0
+		lineageTag: f914eece-e581-96b5-1b89-ebb2db5d846b
+
+	measure 'Sales minus spending' = [Revenue] - [Spending]
+		formatString: "₦"#,##0;-"₦"#,##0
+		lineageTag: dba75e98-5c17-8c8b-9a2f-84f25acd2795
+
+	measure 'December gap' = CALCULATE([Sales minus spending], 'Date'[MonthNo] = 12)
+		formatString: "₦"#,##0;-"₦"#,##0
+		lineageTag: e3f845c1-0a66-e0ff-be93-956a983654e3
+
+	measure 'Loan repayments' = SUM(Repayments[Paid])
+		formatString: "₦"#,##0
+		lineageTag: f5485216-cace-b712-aa9e-01c21855ba63
+
+	measure 'December loan repayments' = CALCULATE([Loan repayments], 'Date'[MonthNo] = 12)
+		formatString: "₦"#,##0
+		lineageTag: 201254fb-e83d-36e8-ddb8-dcb8da754892
+
+	measure 'Still owed on loans' = SUM(Loans[Remaining])
+		formatString: "₦"#,##0
+		lineageTag: 2de27e56-8ddf-28d5-b539-6b2253ad5871
+
+	measure 'Tax due' = SUM(Taxes[TaxDue])
+		formatString: "₦"#,##0
+		lineageTag: f6fa8c03-d610-7cd0-07b4-4c898cf31622
+
+	measure 'Sales logged after leaving' = CALCULATE([Sales count], Sales[StaffStatus] = "After leaving")
+		formatString: #,##0
+		lineageTag: ff6560b8-a63a-d4fe-7029-1e7808af8646
+
+	measure 'Value logged after leaving' = CALCULATE([Revenue], Sales[StaffStatus] = "After leaving")
+		formatString: "₦"#,##0
+		lineageTag: 04e982e6-1143-e966-dcb6-d87724b28417
+
+	measure 'Sales logged to the leaver' = CALCULATE([Sales count], Staff[EmployeeID] = 3)
+		formatString: #,##0
+		lineageTag: ae0df799-d5d8-5dc0-7928-8b92f7e31181
+
+	measure 'Loss value' = SUM(Losses[Value])
+		formatString: "₦"#,##0
+		lineageTag: 9e704e84-4670-0df2-6c48-f47cb42da253
+
+	measure 'Colour month' = IF(SELECTEDVALUE('Date'[MonthNo]) = 11, "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: 07540285-383c-6925-4b8d-22370d628015
+
+	measure 'Colour weekday' = IF(SELECTEDVALUE('Date'[Weekday]) = "Monday", "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: bdfcbb7d-1e25-ed15-1610-4bf285c75402
+
+	measure 'Colour record' = IF(SELECTEDVALUE(Sales[CustomerRecord]) = "No customer record", "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: 62383875-7f10-3d44-edaa-5a376377c4f4
+
+	measure 'Colour group' = IF(SELECTEDVALUE(Sales[CustomerGroup]) = "No record", "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: bdaf697a-c74a-234b-4c19-2792466f744f
+
+	measure 'Colour supplier' = IF(SELECTEDVALUE(Suppliers[Reliability]) = 3, "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: 486224ca-df22-0440-3e52-fd8909ab3419
+
+	measure 'Colour cash' = IF([Sales minus spending] < 0, "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: 93fdc1fe-cc54-5c71-a4be-4bfb460c9fd8
+
+	measure 'Colour December' = IF(SELECTEDVALUE('Date'[MonthNo]) = 12, "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: c68435ea-2d61-0412-ac53-44a83b600417
+
+	measure 'Colour leaver' = IF(SELECTEDVALUE('Date'[MonthNo]) >= 6, "#D9480F", "#BDBDBD")
+		isHidden
+		lineageTag: 2f5d14e3-2943-9675-5f8b-f5f417761897
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: e4ef81cc-e7e4-e100-33eb-b10962dfdd5e
+		summarizeBy: none
+		sourceColumn: Blank
+
+	partition 'Key figures' = m
+		mode: import
+		source = #table(type table [Blank = text], {})

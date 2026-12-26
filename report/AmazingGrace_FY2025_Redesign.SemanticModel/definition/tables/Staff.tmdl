@@ -1,0 +1,26 @@
+table Staff
+	lineageTag: 8f7f9363-0c36-6dc5-5aec-88eb8e9640d0
+
+	column EmployeeID
+		dataType: int64
+		isHidden
+		lineageTag: 9a93c3b5-1bb2-4953-fa4d-77cbc48bc5e2
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+	column Staff
+		dataType: string
+		lineageTag: 1c4df51d-412c-e932-2d73-2b1eccbd3ea4
+		summarizeBy: none
+		sourceColumn: Staff
+		sortByColumn: EmployeeID
+
+	partition Staff = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("i4421FEKLskvSlXITcxLTE8tUorViTbSUQpOzcvML1JILC7OLC5JzCsBCRvrKHmVgoU1clLTShSMDRV8Eys1QVImCKms/My81BQFQwWv0rxUTaXYWAA=", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"EmployeeID", "Staff"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"EmployeeID", Int64.Type}, {"Staff", type text}}, "en-US")
+				in
+					Typed

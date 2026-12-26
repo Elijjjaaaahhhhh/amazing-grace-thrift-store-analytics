@@ -1,5 +1,7 @@
 # Amazing Grace Thrift Store: Retail and Supply Chain Analytics
 
+> **Sample data:** the customers and staff in this project are fictional. Their names, phone numbers and salaries are sample data and do not describe real people.
+
 A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server database designed from scratch, a star-schema Power BI model with 30+ DAX measures, an eight-page report, and separate owner and investor dashboards. It turns a year of sales, inventory, supplier, expense and loan records into specific decisions about customers, stock and suppliers.
 
 **Role focus:** BI, Data Analysis | **Stack:** SQL Server 2022, Power BI, DAX, Power Query (M), PowerPoint

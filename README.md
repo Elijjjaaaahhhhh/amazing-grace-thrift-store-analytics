@@ -2,11 +2,11 @@
 
 > **Sample data:** the customers and staff in this project are fictional. Their names, phone numbers and salaries are sample data and do not describe real people.
 
-A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server database designed from scratch, a star-schema Power BI model with 30+ DAX measures, an eight-page report, and separate owner and investor dashboards. It turns a year of sales, inventory, supplier, expense and loan records into specific decisions about customers, stock and suppliers.
+A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server database designed from scratch, a star-schema Power BI model with 30+ DAX measures, a five-page report, and separate owner and investor dashboards. It turns a year of sales, inventory, supplier, expense and loan records into specific decisions about customers, stock and suppliers.
 
 **Role focus:** BI, Data Analysis | **Stack:** SQL Server 2022, Power BI, DAX, Power Query (M), PowerPoint
 
-![Executive overview](screenshots/01-executive-overview.png)
+![Seasonality page of the five-page report](screenshots/redesign/01-seasonality.png)
 
 ## Key results
 
@@ -18,7 +18,7 @@ A full BI build for a Lagos thrift store's 2025 financial year: a SQL Server dat
 | Margin and stock | 66.8% gross margin and a 98.98% sell-through rate |
 | Supplier risk | 2 bale suppliers below the acceptable reliability threshold |
 | Promotions | Per open day, sales periods brought about 2% less revenue (NGN 1.35M vs 1.37M); the earlier -34% counted closed Sundays as sale days |
-| Delivery | 8-page report, owner and investor dashboards, stakeholder deck |
+| Delivery | Five-page report (rebuilt from an earlier eight-page version), owner and investor dashboards, stakeholder deck |
 
 Revenue, walk-in and monthly figures are recomputed directly from the SQL data in this repository.
 
@@ -33,6 +33,20 @@ The owner had a busy year and a lot of records but no clear view of where the mo
 - Power Query handles typing and cleanup; calculated columns add expense types, date-key derivations and a walk-in placeholder for sales without a customer ID.
 
 ## Report
+
+| Page | What it covers |
+|---|---|
+| Overview | Seasonality and monthly revenue |
+| Customers | Walk-in and registered shoppers, and how they pay |
+| Suppliers | Stock quality, reliability and share of spend |
+| Cash | Cash in and out, loans and tax |
+| Staff | Staff performance and stock losses |
+
+![Customers page](screenshots/redesign/02-customers.png)
+
+![Suppliers page](screenshots/redesign/03-suppliers.png)
+
+### Earlier eight-page version
 
 | Page | What it answers |
 |---|---|
@@ -61,14 +75,14 @@ More screenshots, including the owner and investor dashboards, are in [`screensh
 ## How to run
 
 1. Run `data/AmazingGrace_SQLServer.sql` in SSMS against a SQL Server 2022 instance. It creates the database tables and loads the data.
-2. The full report is available as a PDF in [`report/Amazing Grace Report.pdf`](report/Amazing%20Grace%20Report.pdf) and the stakeholder deck in [`presentation/`](presentation/).
+2. Open [`report/AmazingGrace_FY2025_Redesign.pbix`](report/AmazingGrace_FY2025_Redesign.pbix) in Power BI Desktop for the five-page report. The earlier eight-page version is a PDF in [`report/Amazing Grace Report.pdf`](report/Amazing%20Grace%20Report.pdf), and the stakeholder deck is in [`presentation/`](presentation/).
 
 ## Project structure
 
 ```text
 amazing-grace-thrift-store-analytics/
 |-- data/AmazingGrace_SQLServer.sql    # schema and data for all 22 tables
-|-- report/Amazing Grace Report.pdf    # exported Power BI report
+|-- report/                            # five-page Power BI report, and the earlier version as a PDF
 |-- presentation/                      # stakeholder deck
 `-- screenshots/                       # report and dashboard pages
 ```
@@ -76,7 +90,7 @@ amazing-grace-thrift-store-analytics/
 ## Limitations
 
 - One financial year of data, so the seasonality findings cannot yet be confirmed year on year.
-- The Power BI file itself is not in the repository; the PDF and screenshots show the finished report.
+- The Power BI file for the earlier eight-page version is not in the repository; its PDF and screenshots are.
 - Walk-in sales have no customer ID, so customer-level analysis covers only the identified 58% of revenue.
 
 ## About the author

@@ -1,0 +1,31 @@
+table Loans
+	lineageTag: 64e109fb-6dde-9d71-1f1b-7cba6ce2e279
+
+	column LoanID
+		dataType: int64
+		isHidden
+		lineageTag: a85d5ff8-57a9-a8c8-a6b9-5dc6803b5c4a
+		summarizeBy: none
+		sourceColumn: LoanID
+
+	column Borrowed
+		dataType: double
+		lineageTag: a6866cb6-a8f8-5c8a-cc1f-6bb5101daa90
+		summarizeBy: none
+		sourceColumn: Borrowed
+
+	column Remaining
+		dataType: double
+		lineageTag: 99439a8f-187a-1725-a1ae-28e2d46bed1e
+		summarizeBy: none
+		sourceColumn: Remaining
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("i4421DG0MAADHYNYnWgjHSNjJK6xjqGZKYRrYWFmYW4KEjTRMTKFqjEyhgA9KG0cGwsA", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"LoanID", "Borrowed", "Remaining"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"LoanID", Int64.Type}, {"Borrowed", type number}, {"Remaining", type number}}, "en-US")
+				in
+					Typed

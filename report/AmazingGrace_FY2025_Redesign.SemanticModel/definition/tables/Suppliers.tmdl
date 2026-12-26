@@ -1,0 +1,39 @@
+table Suppliers
+	lineageTag: 1814d65a-7602-8fdf-bada-b64a5a8076df
+
+	column SupplierID
+		dataType: int64
+		isHidden
+		lineageTag: 3360b5a1-fd20-ff73-4b84-023c082ad4e1
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column SpendRank
+		dataType: int64
+		isHidden
+		lineageTag: a1e5efbb-f5e2-bf5c-4c11-898816422d42
+		summarizeBy: none
+		sourceColumn: SpendRank
+
+	column Supplier
+		dataType: string
+		lineageTag: 137b213d-5b3f-8e5a-60ca-f0e0ae92f1ec
+		summarizeBy: none
+		sourceColumn: Supplier
+		sortByColumn: SpendRank
+
+	column Reliability
+		dataType: int64
+		lineageTag: 48acd4b7-2786-0e82-e237-4601720a9482
+		summarizeBy: none
+		sourceColumn: Reliability
+
+	partition Suppliers = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("Jc1BS8NAEMXxrzLMwdO7tEnanmOLilGECD0sOYzNmA7uJmE3C/XbS835z+895zYowR9Rg+VAL2Ge4pKokWFKjKqD22IDftNBavGa6N0GjSaMsoMrsAO3d3JWiXS0qJdlZSUO4Ffre9P/drrNUVNaXYUKfNTRAj3Qo6QsPtFz/lrrDgX4SUeN4unzGu17oTbPszdNjKKD22MLbvItx19q9TKNfaLGgi3ar+8H7MF19j+1xEFspPN18prE632g+wM=", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"SupplierID", "SpendRank", "Supplier", "Reliability"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"SupplierID", Int64.Type}, {"SpendRank", Int64.Type}, {"Supplier", type text}, {"Reliability", Int64.Type}}, "en-US")
+				in
+					Typed

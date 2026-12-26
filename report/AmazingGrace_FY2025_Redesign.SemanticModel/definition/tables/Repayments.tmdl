@@ -1,0 +1,39 @@
+table Repayments
+	lineageTag: d9c09fdc-b8a9-372d-69d8-7aa9a83c4b7a
+
+	column RepaymentID
+		dataType: int64
+		isHidden
+		lineageTag: 1f3e1487-d7bc-910e-9f62-56379085693a
+		summarizeBy: none
+		sourceColumn: RepaymentID
+
+	column LoanID
+		dataType: int64
+		isHidden
+		lineageTag: 2ec5a608-ebe8-3e71-d4b5-599272829237
+		summarizeBy: none
+		sourceColumn: LoanID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: b09b15dd-9d02-fd1c-ce2c-e24a297a1729
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Paid
+		dataType: double
+		lineageTag: 159b4e22-947f-c58e-7abe-488d71c68fb6
+		summarizeBy: none
+		sourceColumn: Paid
+
+	partition Repayments = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("dc5rCoNADEbRDQX58k7WIu5/G8W2EYVxft45JNl3JiaBOAxNyt7mulWoclTJQbsM8BegAwK1BDYgX4APKOQSxID+3pBqnQ+QJLPCSTsqWDZTU4eEHbTXgIItQQ/o88guRfIDMP6CAV2OYB7BkLWQEfImlHS2CEl7iOPsNp3hJB3S+HqfLuC7j6vroyfZeCeLzFTe4v/yFHUJZbLfx00cHw==", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"RepaymentID", "LoanID", "DateKey", "Paid"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"RepaymentID", Int64.Type}, {"LoanID", Int64.Type}, {"DateKey", Int64.Type}, {"Paid", type number}}, "en-US")
+				in
+					Typed

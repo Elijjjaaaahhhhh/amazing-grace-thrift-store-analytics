@@ -1,0 +1,54 @@
+table Date
+	lineageTag: 44749712-dbec-183e-983d-cd78a7736c41
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: e8210af9-7465-3e3b-ef88-070fa4235744
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		formatString: d MMM yyyy
+		lineageTag: 5c20e50e-e6f5-6cce-1d09-b501c7a6225e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: b3879574-991e-727a-c147-0a30e58331f5
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Month
+		dataType: string
+		lineageTag: b4db95c1-2e1c-90d5-ee24-1190faa305e2
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		lineageTag: f2bbfc1e-5a1c-2c73-a715-992932955ef8
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+	column Weekday
+		dataType: string
+		lineageTag: 1bee199b-8839-1c8c-9667-adb6b9fcde1d
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNo
+
+	partition Date = m
+		mode: import
+		source =
+				let
+					Rows = Json.Document(Binary.Decompress(Binary.FromText("hds9q2THFYXh/3LiIzhr1XcoMAoEkoIROBAKxtJgG8xIjHUN+vem697qvWZOae+sgx09L72Cpuunn3ixXLhwHo9PX1346sJx4jy+ff/xONN5/P3Drx8//PfX938eP5/rmnJNu87n8eO/Xj59cZzkONlxOY9vPv3789Msp9lO63m8e//Hy6fPj4scFztu5/Hu5ePnp1VOq53iPL777YvTJqfNTnkeP758ydDltodoQ65HgIbLjnG5aJB0QIAGKQe6aJBuSC4apBuyjwbJhhKhQcqhRmjSDs1Hk3ToEZqUw3DRKN14uWiUboSPRslGRmiUckwBGqUds4tGSccSoFHKsfpo0o3NR5Nu7AGaZOOI0JKUS1eAlqRdgodGW1bOZeV5fPPhH3s02rByDus6vqPRZpVzVtfpHY02q5yzuk43aLRV5VzVdbtFow0r57Cu6x0abVo5p3Ud79C6nPYIbcjxcNFsVjln1UGDdAN8NEg2MEKDlEMK0CDtkF00SDqUAA1SDtVHk25oPpp0Qw/QJBtGhEYpxytAo7QjXDRKOjJAo5RjctEo3ZhdNEo3Fh+Nko01RJNybBGatGP30JJtWpqbls7ju/ef9mjJNi3NTVvHd7Rkm5bmpq3TO1qyTUtz09bpBi3ZpqW5aet2i5Zs09LctHW9Q0u2aWlu2jreoXU57RHakOPhotmmpblpDhqkG+CjQbKBERqkHFKABmmH7KJB0qEEaJByqD6adEPz0aQbeoAm2TAiNEo5XgEapR3holHSkQEapRyTi0bpxuyiUbqx+GiUbKwhmpRji9CkHbuPJuk4ArQk5dLloiXpluChZZvVPGc1n8fXv+/Rsq1qnqu6brdo2YY1z2Fd1zu0bNOa57Su4ztatmXNc1nX6Q4t27DmOazr+I6WbVbznNV1ukPrctoDtCG3I0KzYc1zWF00SDvARYOkAwM0SDkkFw3SDdlFg3RD8dEg2VBDNCmHFqFJO3QfTdJhBGiUcrxcNEo3wkWjdCN9NEo2pgiNUo45QKO0Y3HRKOlYIzQpx+ajSTd2H026cfhoSbKlK0ArtpZlrmV5DOufe7Ric1nmXK7jO1qxrSxzK9fpDq3YVpa5lev4jlZsK8vcynV6Ryu2lGUu5TrdoBWbyjKnct3+BVqX6x6hDTkeLpptZZlb6aJBygEuGqQb6KJBuiH5aJBsyBEapBxKgAZph+qjSTq0CE3Kofto0g3DRaN04+WjUbIRERqlHBmgUdoxuWiUdMwBGqUci4tG6cbqo0k3tgBNsrGHaFKOI0BL0i5dLlqSdAk+WrVhrXNY63l8+7L95bbarNY5q+v0jlZtVuuc1XW6Qau2qnWu6rrdolUb1jqHdV3v0KpNa53Tuo7vaNWWtc5lXad7tC7H3UcbcjpcNJvVOmfVQ4NkAyI0SDkwQIO0Q3LRIOmQAzRIORQXDdIN1UeTbmgBmmRDD9GkHEaARmnHy0WjpCMCNEo50kWjdGNy0SjdmH00SjaWCI1SjjVCk3ZsPpqkY4/QpByHi5akW7o8tGZL2eZStsfpf7Zozaayzalct1u0ZmvZ5lqu6x1as7lscy7X8R2t2Va2uZXrdIfWbCvb3Mp1fEdrtpVtbuU63aF1Oe0B2pDbEaHZWra5li4apB3gokHSgQEapBySiwbphuyiQbqh+GiQbKghmpRDi9CkHbqPJukwAjRKOV4uGqUb4aJRupE+GiUbU4RGKcccoFHasbholHSsEZqUY/PRpBu7jybdOHy0JNnSFaElKZfgo3Wb1j6ntZ/H1y//3KF1W9Y+l3Wd7tC6DWufw7qO72jdZrXPWV2nd7Rus9rnrK7TDVq3Ve1zVdftFq3bsPY5rOt6j9bluPtoQ05HgGbD2uewOmiQboCLBukG+miQbEgRGqQccoAGaYfiokHSoUZoUg7NR5Nu6D6adMPw0SjZeEVolHJEgEZpR7polHRMARqlHLOLRunG4qJRurEGaJKNLUSTcuwRmrTjcNGSpEtXgJakXIKHNmxWx5zVcR7vPvy+Qxs2q2PO6jrdoA1b1TFXdd1u0YYN65jDuq53aMOmdcxpXcd3tGHLOuayrtMd2rBhHXNY1/EOrctp99GGnA4fzVZ1zFX10SDlgAAN0g500SDpkAI0SDlkFw3SDcVFg3RDDdAkG1qIJuXQIzRph+GiUdLxCtAo5QgXjdKNdNEo3Zh8NEo25giNUo4lQKO0Y/XRJB1bhCbl2H006cbhoiXpli4PDddzKnG9/iX+Oo8ffvljr4brOZePc8r5hg3XczAf10mub264nnP5uM1yu4HD9dzLx3WR65scrudgPm6r3N7ocD338nHb5HZr1+W4x3ZDzkdk99xNXK//jXfsIBGByA7SEPTtIAWRfDtIQeTADhIQJbSDNEQN7aQiWmAnEdFDO2mI4dtRCvLy7SgFicCOEpAM7SgNmSI7SkVm344SkSWyozRkDeykIFtgJwXZIzsJyBHaJWmYrsguScUE187eIuHtLRLO4/vf/re3s7dIeHuLtK7vdvYUCW9Pkdbt3c7eIuHtLdK63djZWyS8vUVax1s7e4+Et/dI63xnZ0+S8PYkaV3v7Lrc9tBuyPXw7Wx1314kOXaQgkBgBwkIhnaQhkiRHaQism8HiYgS2UEaogZ2UhAtsJOC6JGdBMQI7SgNeUV2lIqEb0eJSEZ2lIZMvh2lILNvRynIEthRArLGdtKQLbSTiuyBnUTkiOySNEyXa2dvj/D69ujxVfvbh192dvb0CK9Pj563Gzt7fITXx0fP462dPUDC6wOk5/nOzp4g4fUJ0vP6bmcPkPD6AOl5u7OzF0h4fYH0vN7Zdbntgd2Q2xHY2ZC+vkEK7CANgcgOUhH07SARkSI7SENk3w5SEMW3gxREjewkIFpsJw3RQzupiOHbUSLyiuwoDQnfjlKQ9O0oBZkCO0pA5tCO0pAlsqNUZA3sJCJbaCcN2QM7Kcjh2yUpmK7ALknAhL+0+/n/", BinaryEncoding.Base64), Compression.Deflate)),
+					Raw = Table.FromRows(Rows, {"DateKey", "Date", "MonthNo", "Month", "WeekdayNo", "Weekday"}),
+					Typed = Table.TransformColumnTypes(Raw, {{"DateKey", Int64.Type}, {"Date", type date}, {"MonthNo", Int64.Type}, {"Month", type text}, {"WeekdayNo", Int64.Type}, {"Weekday", type text}}, "en-US")
+				in
+					Typed

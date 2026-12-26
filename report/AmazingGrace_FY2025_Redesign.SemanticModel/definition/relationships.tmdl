@@ -1,0 +1,27 @@
+relationship e171cea1-4dd4-7fe6-2050-c05a9f20244e
+	fromColumn: Sales.DateKey
+	toColumn: Date.DateKey
+
+relationship ad9a17e8-9364-3280-e000-0c266a7c1c0e
+	fromColumn: Sales.EmployeeID
+	toColumn: Staff.EmployeeID
+
+relationship fb03b538-057e-18c2-0a71-82bde97cf9c6
+	fromColumn: Bales.DateKey
+	toColumn: Date.DateKey
+
+relationship 364b2494-8a69-9f17-014a-97b71e6a63cf
+	fromColumn: Bales.SupplierID
+	toColumn: Suppliers.SupplierID
+
+relationship 4445b9ae-7e65-502d-0c11-d25efb95f91e
+	fromColumn: Expenses.DateKey
+	toColumn: Date.DateKey
+
+relationship 4b7bb31a-1a66-9ecf-7dd4-812c46702ebe
+	fromColumn: Repayments.DateKey
+	toColumn: Date.DateKey
+
+relationship 216a8b27-1dbe-11c2-dc8b-6a3fd4a57fdb
+	fromColumn: Repayments.LoanID
+	toColumn: Loans.LoanID
